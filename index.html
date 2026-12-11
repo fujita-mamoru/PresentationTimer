@@ -92,7 +92,7 @@ async function loadSiteBells(){
    finally{clearTimeout(timeout);}
   }));
  }catch(e){console.warn('標準音源を読み込めません。合成音を使用します。',e);}
- finally{siteLoading=false;$('startStop').disabled=false;const n=siteBells.filter(Boolean).length;notice(`準備完了：WAV ${n}/3（未取得分は合成音）`);if($('settings').open)audioNames();}
+ finally{siteLoading=false;$('startStop').disabled=false;const n=siteBells.filter(Boolean).length;notice(`準備完了：WAV ${n}/3`);if($('settings').open)audioNames();}
 }
 async function unlockAudio(){const a=ensureAudio();if(a.state!=='running')await a.resume();return a;}
 function soundBuffer(b,volume,when){const source=audio.createBufferSource(),gain=audio.createGain();source.buffer=b;gain.gain.value=volume;source.connect(gain);gain.connect(audio.destination);source.start(when);source.onended=()=>{source.disconnect();gain.disconnect();};return {source,when};}
